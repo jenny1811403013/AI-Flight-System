@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 智慧機票比價平台 V16.10</title>
+<style>
+:root{--bg:#f3f6fb;--bg2:#eef2f7;--card:#ffffff;--card2:#f8fafc;--text:#1f2937;--muted:#64748b;--line:#e5e7eb;--blue:#2563eb;--blue2:#0f172a;--gold:#f59e0b;--green:#16a34a;--red:#dc2626;--shadow:0 8px 24px rgba(15,23,42,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,'Microsoft JhengHei',sans-serif;background:var(--bg);color:var(--text)}
+.hero{background:linear-gradient(135deg,#2563eb,#0f172a);color:#fff;padding:22px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:auto}.logo{font-weight:900;font-size:21px;letter-spacing:.3px}.hero-content{max-width:1180px;margin:16px auto 0}.hero h1{font-size:42px;margin:0 0 12px;line-height:1.15}.hero p{opacity:.92;max-width:820px;line-height:1.7}.hero button,.primary{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;border:0;border-radius:14px;padding:12px 20px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(37,99,235,.28)}
+#loginToggleBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);box-shadow:none}.primary:hover,.hero button:hover{transform:translateY(-1px);filter:brightness(1.08)}main{max-width:1180px;margin:20px auto 42px;padding:0 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+h2{margin-top:0;font-size:23px}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}label{font-weight:800;font-size:14px;color:#dbeafe}input,select,textarea{width:100%;margin-top:8px;padding:13px;border:1px solid rgba(148,163,184,.35);border-radius:14px;font-size:15px;background:#fff;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.14)}textarea{min-height:112px}.trip-toggle{display:flex;gap:18px;margin-bottom:16px;background:#f8fafc;border:1px solid var(--line);padding:12px;border-radius:16px}.passenger-control{display:flex;gap:8px;margin-top:8px}.passenger-control button{width:46px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:22px;cursor:pointer}.passenger-control input{margin-top:0;text-align:center}.actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}.search-btn{font-size:17px;min-height:50px}.hint{color:var(--muted);line-height:1.7}.result-box{white-space:pre-line;background:#f8fafc;border:1px solid var(--line);padding:18px;border-radius:16px;line-height:1.8;color:#334155}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px}table{width:100%;border-collapse:collapse;min-width:1150px;background:#08192f}th{background:#0f2d55;color:#bfdbfe;position:sticky;top:0;z-index:1;font-weight:900}th,td{padding:13px;border-bottom:1px solid rgba(148,163,184,.18);text-align:center;vertical-align:middle;font-size:14px}.official{background:rgba(30,64,175,.15)}.platform{background:rgba(20,83,45,.12)}.source-tag{display:inline-block;padding:7px 10px;border-radius:999px;font-weight:900;font-size:12px}.tag-official{background:rgba(59,130,246,.2);color:#93c5fd;border:1px solid rgba(147,197,253,.35)}.tag-platform{background:rgba(52,211,153,.17);color:#86efac;border:1px solid rgba(134,239,172,.35)}.price{font-weight:900;color:#f8fafc}.reward{color:#34d399;font-weight:900}.badge{display:inline-block;background:linear-gradient(135deg,#facc15,#f59e0b);color:#172554;padding:8px 11px;border-radius:999px;font-weight:950}.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.summary-card{background:#08192f;border:1px solid var(--line);border-radius:18px;padding:18px}.summary-card h3{color:#7dd3fc}.bar-list{display:grid;gap:11px}.bar-row{display:grid;grid-template-columns:190px 1fr 130px;gap:13px;align-items:center}.bar-track{height:20px;background:#102949;border-radius:999px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb,#facc15);border-radius:999px}.mini-btn{background:#102f59;color:#bfdbfe;border:1px solid rgba(147,197,253,.25);border-radius:11px;padding:8px 11px;cursor:pointer}.mini-btn:hover{background:#164477}footer{text-align:center;color:var(--muted);padding:32px}.error{background:rgba(244,63,94,.13);color:#fecdd3;border:1px solid rgba(251,113,133,.35);padding:12px;border-radius:12px;margin-top:12px}.card-note{font-size:13px;color:#a8bddc;margin-top:6px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr}.hero h1{font-size:30px}.bar-row{grid-template-columns:1fr}.nav{gap:10px;align-items:flex-start;flex-direction:column}}
+
+/* V16.10 可讀性修正：淺色背景、深色文字、清楚表格 */
+:root{--bg:#f5f7fb;--bg2:#eaf1fb;--card:#ffffff;--card2:#f8fbff;--text:#172033;--muted:#4b5b73;--line:#d7e0ee;--blue:#2f6fe4;--blue2:#214e92;--gold:#f59e0b;--green:#168a4a;--red:#dc2626;--shadow:0 10px 28px rgba(30,64,120,.10)}
+body{background:linear-gradient(180deg,#eef5ff 0%,#f8fafc 48%,#ffffff 100%);color:var(--text)}
+.hero{background:linear-gradient(135deg,#eaf3ff 0%,#d7e8ff 50%,#f8fbff 100%);color:#17345f;border-bottom:1px solid #cfe0f7}
+.logo{color:#16355e}.hero button,.primary{background:linear-gradient(135deg,#4f8df6,#2f6fe4);color:#fff}.hero-content{display:none}
+#loginToggleBtn{background:#ffffff;color:#245aa6;border:1px solid #bcd2ef}
+.card{background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:var(--shadow)}
+h2{color:#17345f}.hint,.card-note,footer{color:var(--muted)}
+label{color:#253858;font-weight:900}.trip-toggle label{color:#253858}
+input,select,textarea{background:#ffffff;color:#172033;border:1px solid #b8c6d9}
+input::placeholder,textarea::placeholder{color:#7b8798}
+.result-box{background:#f6f9ff;color:#1f2d42;border:1px solid #d8e5f7}
+.table-wrap{border:1px solid #cfdced;background:#fff}
+table{background:#ffffff;color:#172033;min-width:1180px}
+th{background:#2f6fe4;color:#ffffff;border-bottom:1px solid #1f5ed2}
+th,td{border-bottom:1px solid #e2e8f0;color:#172033}
+tr.official{background:#f3f8ff}tr.platform{background:#f6fff9}tr:hover{background:#eef5ff}
+.price{color:#14315b}.reward{color:#0f7a3a}.badge{background:#fff3c4;color:#183458;border:1px solid #f0c454}
+.tag-official{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}.tag-platform{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.summary-card{background:#f7fbff;border:1px solid #d7e4f5;color:#172033}.summary-card h3{color:#245aa6}
+.bar-track{background:#dbe7f7}.bar-fill{background:linear-gradient(90deg,#6aa5ff,#2f6fe4,#f6bf38)}
+.mini-btn{background:#eaf3ff;color:#235aa5;border:1px solid #b9d1f0}.mini-btn:hover{background:#dcecff}
+.error{background:#fff1f2;color:#9f1239;border:1px solid #fecdd3}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav class="nav"><div class="logo">✈️ AI Flight Assistant V16.10</div><button id="loginToggleBtn" type="button">登入</button></nav>
+  <section class="hero-content"><button id="goSearchBtn" type="button">開始搜尋航班</button></section>
+</header>
+<main>
+  <section id="login" class="card hidden"><h2>會員登入 / 註冊</h2><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><div class="actions"><button class="primary" id="loginBtn" type="button">登入</button><button class="primary" id="googleLoginBtn" type="button">Google 登入</button></div><p id="loginStatus"></p></section>
+  <section id="search" class="card"><h2>航班搜尋條件</h2><form id="searchForm" novalidate>
+    <div class="trip-toggle"><label><input type="radio" name="tripType" value="oneway" checked> 單程</label><label><input type="radio" name="tripType" value="roundtrip"> 來回</label></div>
+    <div class="grid">
+      <label>出發地（下拉＋可自行輸入）<input id="from" list="airportList" value="台北桃園 TPE" placeholder="輸入城市或機場，例如 TPE、東京、New York"></label>
+      <label>目的地（下拉＋可自行輸入）<input id="to" list="airportList" value="東京成田 NRT" placeholder="輸入城市或機場，例如 NRT、巴黎、首爾"></label>
+      <label>去程日期<input id="departDate" type="date"></label>
+      <label id="returnDateBox" class="hidden">回程日期<input id="returnDate" type="date"></label>
+      <label>艙等<select id="cabin"><option>經濟艙</option><option>豪華經濟艙</option><option>商務艙</option><option>頭等艙</option></select></label>
+      <label>旅客人數（＋/－ 或手動輸入）<div class="passenger-control"><button id="minusPassenger" type="button">－</button><input id="passengers" type="number" value="1" min="1" max="20"><button id="plusPassenger" type="button">＋</button></div></label>
+      <label>信用卡試算（下拉選擇）<select id="creditCardSelect"></select><div class="card-note">回饋率為專題試算，可在下方自行調整，實際優惠以銀行公告為準。</div></label>
+      <label>自訂信用卡回饋率（%）<input id="customCardRate" type="number" value="2.0" step="0.1" min="0" max="20"><div class="card-note">若覺得信用卡趴數不準，可直接輸入實際回饋率。</div></label>
+    </div>
+    <datalist id="airportList"></datalist>
+    <div class="actions"><button class="primary search-btn" id="searchBtn" type="button">搜尋並比價</button><button class="mini-btn" id="resetBtn" type="button">重設條件</button></div>
+    <div id="debugBox" class="error hidden"></div>
+  </form></section>
+  <section class="card"><h2>AI 推薦結果</h2><div id="aiResult" class="result-box">請先搜尋航班。</div></section>
+  <section class="card"><h2>航班官網 / 平台票價比較</h2><p class="hint">同一航班會分開列出「航空公司官網」與「訂票平台」價格，並依你選擇的信用卡計算回饋金額與回饋後實付。</p><div class="table-wrap"><table><thead><tr><th>航班</th><th>購買類型</th><th>來源</th><th>航線</th><th>日期</th><th>去程時間</th><th>回程時間</th><th>旅客</th><th>原票價</th><th>信用卡</th><th>回饋</th><th>實付</th><th>操作</th></tr></thead><tbody id="flightTable"></tbody></table></div></section>
+  <section class="card"><h2>信用卡試算比較</h2><div id="cardCalc" class="bar-list"></div></section>
+  <section class="card"><h2>同航班來源比較摘要</h2><div id="summaryCards" class="summary-grid"></div></section>
+  <section class="card"><h2>AI 旅遊助理</h2><textarea id="tripPrompt" placeholder="例如：我想去東京5天，預算25000，幫我推薦航班與省錢策略"></textarea><button class="primary" id="assistantBtn" type="button">詢問 AI 助理</button><div id="assistantAnswer" class="result-box"></div></section>
+  <section class="card"><h2>我的收藏航班</h2><ul id="favorites"></ul></section>
+</main>
+<footer>© 2026 AI Flight Assistant｜信用卡回饋為專題試算，實際優惠以銀行公告為準</footer>
+<script>
+const AIRPORTS=['台北桃園 TPE','台北松山 TSA','高雄 KHH','台中 RMQ','台南 TNN','花蓮 HUN','澎湖 MZG','金門 KNH','東京成田 NRT','東京羽田 HND','大阪關西 KIX','名古屋 NGO','福岡 FUK','札幌 CTS','沖繩 OKA','首爾仁川 ICN','首爾金浦 GMP','釜山 PUS','香港 HKG','澳門 MFM','上海浦東 PVG','上海虹橋 SHA','北京 PEK','廣州 CAN','深圳 SZX','新加坡 SIN','曼谷 BKK','曼谷 DMK','吉隆坡 KUL','胡志明 SGN','河內 HAN','峴港 DAD','馬尼拉 MNL','宿霧 CEB','雅加達 CGK','峇里島 DPS','洛杉磯 LAX','舊金山 SFO','西雅圖 SEA','紐約 JFK','紐約 EWR','芝加哥 ORD','溫哥華 YVR','多倫多 YYZ','檀香山 HNL','倫敦 LHR','巴黎 CDG','阿姆斯特丹 AMS','法蘭克福 FRA','慕尼黑 MUC','羅馬 FCO','米蘭 MXP','蘇黎世 ZRH','維也納 VIE','馬德里 MAD','巴塞隆納 BCN','雪梨 SYD','墨爾本 MEL','布里斯本 BNE','奧克蘭 AKL','杜拜 DXB','阿布達比 AUH','多哈 DOH','伊斯坦堡 IST','德里 DEL','孟買 BOM','自訂機場 / 城市'];
+const CREDIT_CARDS=[['不使用信用卡回饋',0],['玉山 U Bear 卡',0.05],['玉山 Pi 拍錢包卡',0.035],['玉山 熊本熊卡',0.04],['台新 FlyGo 卡',0.045],['台新 Richart 卡',0.038],['台新 GoGo 卡',0.035],['國泰世華 CUBE 卡',0.04],['國泰世華 長榮聯名卡',0.035],['中國信託 LINE Pay 卡',0.05],['中國信託 商旅鈦金卡',0.038],['永豐 幣倍卡',0.035],['永豐 大戶卡',0.032],['富邦 J 卡',0.035],['富邦 momo 卡',0.03],['聯邦 幸福 M 卡',0.032],['聯邦 賴點卡',0.03],['第一銀行 iLEO 卡',0.03],['華南 SnY 卡',0.03],['兆豐 e秒刷鈦金卡',0.028],['上海商銀 小小兵卡',0.028],['星展 eco 永續卡',0.03],['凱基 魔BUY卡',0.035],['樂天信用卡',0.03],['滙豐 匯鑽卡',0.03],['渣打 現金回饋卡',0.028],['遠東 Bankee 卡',0.025]].map(([name,rate])=>({name,rate}));
+const FLIGHTS=[{airline:'長榮航空',no:'BR198',go:'08:50 → 13:15',back:'14:30 → 17:05',src:[['航空公司官網','長榮航空官網',12800],['訂票平台','易遊網',12650],['訂票平台','Trip.com',12480],['訂票平台','Skyscanner',12520]]},{airline:'中華航空',no:'CI100',go:'09:30 → 13:55',back:'16:20 → 18:55',src:[['航空公司官網','中華航空官網',12100],['訂票平台','Agoda',11900],['訂票平台','Skyscanner',11850],['訂票平台','Expedia',12020]]},{airline:'星宇航空',no:'JX802',go:'10:15 → 14:40',back:'18:10 → 21:00',src:[['航空公司官網','星宇航空官網',13200],['訂票平台','Trip.com',12980],['訂票平台','Expedia',13150],['訂票平台','Booking.com',13080]]},{airline:'台灣虎航',no:'IT200',go:'06:35 → 10:55',back:'11:45 → 14:30',src:[['航空公司官網','台灣虎航官網',8200],['訂票平台','Skyscanner',7800],['訂票平台','KKday',8050],['訂票平台','Klook',7980]]},{airline:'日本航空',no:'JL096',go:'15:20 → 19:40',back:'10:00 → 13:05',src:[['航空公司官網','日本航空官網',14500],['訂票平台','Agoda',14320],['訂票平台','Booking.com',14480],['訂票平台','易遊網',14290]]}];
+let current=[],favs=[];
+const $=id=>document.getElementById(id);const money=n=>'NT$'+Math.round(n).toLocaleString();
+function card(){
+ const selected=CREDIT_CARDS.find(c=>c.name===$('creditCardSelect').value)||CREDIT_CARDS[0];
+ if(selected.name==='自訂信用卡回饋率'){
+   const r=Math.max(0,Math.min(20,parseFloat($('customCardRate').value)||0))/100;
+   return {name:'自訂信用卡回饋率',rate:r};
+ }
+ return selected;
+}
+function trip(){return document.querySelector('input[name="tripType"]:checked').value}
+function dates(){let d=$('departDate').value||'未選';return trip()==='roundtrip'?`${d} / ${$('returnDate').value||'未選'}`:d}
+function ret(f){return trip()==='roundtrip'?f.back:'—'}
+function debug(msg){$('debugBox').textContent=msg;$('debugBox').classList.remove('hidden')}
+function init(){
+ $('airportList').innerHTML=AIRPORTS.map(a=>`<option value="${a}"></option>`).join('');
+ $('creditCardSelect').innerHTML=CREDIT_CARDS.map(c=>`<option value="${c.name}">${c.name}｜${(c.rate*100).toFixed(1)}%</option>`).join('');
+ const today=new Date();const d=new Date(today.getTime()+7*86400000);const r=new Date(today.getTime()+12*86400000);$('departDate').value=d.toISOString().slice(0,10);$('returnDate').value=r.toISOString().slice(0,10);
+ bind();toggleReturn();searchFlights();
+}
+function bind(){
+ $('goSearchBtn').onclick=()=>$('search').scrollIntoView({behavior:'smooth'});$('loginToggleBtn').onclick=()=>$('login').classList.toggle('hidden');$('loginBtn').onclick=()=>$('loginStatus').textContent='✅ 已登入示範帳號';$('googleLoginBtn').onclick=()=>$('loginStatus').textContent='✅ Google 登入成功（示範）';
+ document.querySelectorAll('input[name="tripType"]').forEach(x=>x.onchange=()=>{toggleReturn();searchFlights()});
+ $('plusPassenger').onclick=()=>{$('passengers').value=Math.min(20,(parseInt($('passengers').value)||1)+1);searchFlights()};
+ $('minusPassenger').onclick=()=>{$('passengers').value=Math.max(1,(parseInt($('passengers').value)||1)-1);searchFlights()};
+ $('passengers').onchange=()=>searchFlights();$('creditCardSelect').onchange=()=>searchFlights();$('customCardRate').oninput=()=>searchFlights();
+ $('searchBtn').onclick=function(e){e.preventDefault();searchFlights()};$('searchForm').onsubmit=function(e){e.preventDefault();searchFlights()};$('resetBtn').onclick=()=>{ $('from').value='台北桃園 TPE';$('to').value='東京成田 NRT';$('passengers').value=1;$('creditCardSelect').selectedIndex=0;searchFlights()};$('assistantBtn').onclick=askAssistant;
+}
+function toggleReturn(){$('returnDateBox').classList.toggle('hidden',trip()==='oneway')}
+function searchFlights(){try{
+ $('debugBox').classList.add('hidden');const from=$('from').value.trim()||'台北桃園 TPE',to=$('to').value.trim()||'東京成田 NRT',pax=Math.max(1,parseInt($('passengers').value)||1),mult=trip()==='roundtrip'?1.85:1,cc=card();current=[];
+ FLIGHTS.forEach(f=>f.src.forEach(s=>{let base=Math.round(s[2]*mult*pax),reward=Math.round(base*cc.rate),final=base-reward;current.push({airline:f.airline,no:f.no,go:f.go,back:f.back,type:s[0],source:s[1],route:`${from} → ${to}`,date:dates(),pax,card:cc.name,rate:cc.rate,base,reward,final})}));
+ current.sort((a,b)=>a.final-b.final);renderFlights();renderSummary();renderCardCalc();aiRecommend();
+}catch(err){debug('搜尋發生錯誤：'+err.message);console.error(err)}}
+function renderFlights(){const tb=$('flightTable');tb.innerHTML='';current.forEach((f,i)=>{tb.insertAdjacentHTML('beforeend',`<tr class="${f.type==='航空公司官網'?'official':'platform'}"><td><b>${f.airline}</b><br><small>${f.no}</small></td><td><span class="source-tag ${f.type==='航空公司官網'?'tag-official':'tag-platform'}">${f.type}</span></td><td>${f.source}</td><td>${f.route}</td><td>${f.date}</td><td>${f.go}</td><td>${trip()==='roundtrip'?f.back:'—'}</td><td>${f.pax} 位</td><td class="price">${money(f.base)}</td><td>${f.card}<br><small>${(f.rate*100).toFixed(1)}%</small></td><td class="reward">-${money(f.reward)}</td><td><span class="badge">${money(f.final)}</span></td><td><button class="mini-btn" type="button" onclick="saveFav(${i})">收藏</button></td></tr>`)});}
+function renderSummary(){const box=$('summaryCards');box.innerHTML='';FLIGHTS.forEach(f=>{const ops=current.filter(o=>o.no===f.no);const off=ops.find(o=>o.type==='航空公司官網'),plat=ops.filter(o=>o.type==='訂票平台').sort((a,b)=>a.final-b.final)[0],best=ops[0];if(!off||!plat)return;box.insertAdjacentHTML('beforeend',`<div class="summary-card"><h3>${f.airline} ${f.no}</h3><p>日期：<b>${best.date}</b></p><p>去程：${best.go}</p><p>回程：${trip()==='roundtrip'?best.back:'單程不適用'}</p><p>官網實付：<b>${money(off.final)}</b></p><p>最佳平台：${plat.source} <b>${money(plat.final)}</b></p><p>AI 建議：${best.source} 最划算。</p></div>`)});}
+function renderCardCalc(){const box=$('cardCalc');const max=Math.max(...current.slice(0,8).map(x=>x.final));box.innerHTML=current.slice(0,8).map(f=>`<div class="bar-row"><div>${f.no} ${f.source}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(8,100*f.final/max)}%"></div></div><b>${money(f.final)}</b></div>`).join('')}
+function aiRecommend(){if(!current.length)return;$('aiResult').textContent=`🏆 最佳方案：${current[0].airline} ${current[0].no}\n航線：${current[0].route}\n日期：${current[0].date}\n去程：${current[0].go}\n回程：${trip()==='roundtrip'?current[0].back:'—'}\n購買來源：${current[0].source}（${current[0].type}）\n信用卡：${current[0].card}\n回饋：${money(current[0].reward)}\n回饋後實付：${money(current[0].final)}`}
+function askAssistant(){if(!current.length)searchFlights();$('assistantAnswer').textContent=`建議選擇 ${current[0].airline} ${current[0].no}，從 ${current[0].source} 購買，搭配 ${current[0].card}，實付 ${money(current[0].final)}。`}
+function saveFav(i){favs.push(current[i]);$('favorites').innerHTML=favs.map(f=>`<li>${f.airline} ${f.no}｜${f.source}｜${f.date}｜${money(f.final)}</li>`).join('')}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body></html>
